@@ -23,9 +23,9 @@ void tiendita::menu(){
         cout<<"\t\t\t-------------------------------"<<endl;
 	cout<<"\t\t\t |   SISTEMA REGISTRAR INVENTARIO |"<<endl;
 	cout<<"\t\t\t-------------------------------"<<endl;
-	cout<<"\t\t\t 1. Ingreso productos"<<endl;
+	cout<<"\t\t\t 1. Registo de productos productos"<<endl;
 	cout<<"\t\t\t 2. Despliegue productos"<<endl;
-	cout<<"\t\t\t 3. Modifica Inventario"<<endl;
+	cout<<"\t\t\t 3. Actualizar Inventario"<<endl;
 	cout<<"\t\t\t 4. Borra registro de producto"<<endl;
 	cout<<"\t\t\t 5. Exit"<<endl;
 
@@ -67,12 +67,12 @@ void tiendita::insertar()
 {
 	system("cls");
 	fstream file;
-	cout<<"\n-------------------------------------------------Agregar detalles Persona ---------------------------------------------"<<endl;
-	cout<<"\t\t\tIngresa Id del Producto        : ";
+	cout<<"\n-------------------------------------------------Agregar Datos del producto ---------------------------------------------"<<endl;
+	cout<<"\t\tIngresa Id del Producto:  ";
 	cin>>id;
-	cout<<"\t\t\tIngresa Nombre del Producto     : ";
+	cout<<"\t\tIngresa Nombre del Producto: ";
 	cin>>productoN;
-	cout<<"\t\t\tIngresa El Precio  : ";
+	cout<<"\t\tIngresa El Precio: ";
 	cin>>precio;
 	file.open("inventario.txt", ios::app | ios::out);
 	file<<std::left<<std::setw(15)<< id <<std::left<<std::setw(15)<< productoN <<std::left<<std::setw(15)<< precio << "\n";
@@ -149,6 +149,46 @@ void tiendita::modificar()
 }
 
 void tiendita::borrar(){
+    system("cls");
+    fstream file, file1;
+    string idProducto;
+    int found=0;
+    cout<<"\n-------------------------Detalles del producto a Borrar-------------------------"<<endl;
+	file.open("inventario.txt",ios::in);
+	if(!file)
+    {
+        cout<<"\n\t\t\tNo hay informacion...";
+		file.close();
+    }
+    else
+	{
+		cout<<"\n Ingrese el Id del producto que quiere borrar: ";
+		cin>>idProducto;
+		file1.open("temp.txt",ios::app | ios::out);
+		file >> id >> productoN >> precio;
+		while(!file.eof())
+		{
+			if(idProducto!= id)
+			{
+				file1<<std::left<<std::setw(15)<< id <<std::left<<std::setw(15)<< productoN <<std::left<<std::setw(15)<< precio << "\n";
+			}
+			else
+			{
+				found++;
+				cout << "\n\t\t\tBorrado de informacion exitoso";
+			}
+			file >> id >> productoN >> precio;
+			}
+		if(found==0)
+		{
+			cout<<"\n\t\t\t Id Producto no encontrado...";
+		}
+		file1.close();
+		file.close();
+		remove("inventario.txt");
+		rename("temp.txt","inventario.txt");
+	}
+
 }
 
 tiendita::~tiendita()
